@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Miong 3D VTuber Avatar</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./libs/node_modules/three/build/three.module.js",
+        "three/addons/": "./libs/node_modules/three/examples/jsm/",
+        "@pixiv/three-vrm": "./libs/node_modules/@pixiv/three-vrm/lib/three-vrm.module.js",
+        "@pixiv/three-vrm-animation": "./libs/node_modules/@pixiv/three-vrm-animation/lib/three-vrm-animation.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="status">🐾 Memuat avatar 3D <div id="status">🐾 Memuat avatar 3D & animasi VRMA Miong...</div> animasi VRMA Miong...</div>
+  <select id="animTest" style="position:absolute;top:16px;right:16px;background:#0f172a;color:#e2e8f0;border:1px solid #334155;padding:7px 12px;border-radius:16px;font-size:13px;"><option value="">🎬 Tes Manual VRMA...</option></select>
+  <div id="controls">
+    <button id="btnTalk">🎙️ Bicara</button>
+    <button id="btnCamTalk">📸 Tanya + Kamera</button>
+    <button id="btnLook">👁️ Lihat Aku</button>
+  </div>
+  <script type="module" src="./avatar.js"></script>
+</body>
+</html>

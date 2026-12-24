@@ -1,0 +1,32 @@
+# Virtual environment & Python cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node / Web UI libraries
+libs/
+avatar_ui/libs/
+node_modules/
+
+# Model weights, cache & binary suara besar (biar repo nggak jebol)
+voices/model_indo/
+voices/piper_backup/
+voices/raw/
+voices/.cache/
+*.pt
+*.onnx
+*.bin
+*.gguf
+*.safetensors
+
+# Binary hasil compile C++ (source code .cpp tetap ikut di-push)
+cpp_core/eyes_cam
+cpp_core/fast_rag
+
+# Arsip & file temporary
+*.zip
+/tmp/
+*.log
+.DS_Store

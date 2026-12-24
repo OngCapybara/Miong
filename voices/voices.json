@@ -1,0 +1,15 @@
+{
+  "active": "rem_voice",
+  "profiles": {
+    "rem": {
+      "ref_audio": "voices/rem_5detik.wav",
+      "ref_text": "Halo semuanya, ayo kita bermain bersama!",
+      "speed": 0.85
+    },
+    "rem_voice": {
+      "ref_audio": "voices/rem_voice.wav",
+      "ref_text": "Rem adalah karakter dari anime Re Zero yang bekerja sebagai pelayan kembar di kediaman Roswaal bersama kakaknya, Ram.",
+      "speed": 0.9
+    }
+  }
+}
