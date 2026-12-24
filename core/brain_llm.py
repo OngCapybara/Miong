@@ -129,7 +129,7 @@ class BrainLLM:
                 else:
                     bersih_kata = re.sub(tags_regex, '', kata, flags=re.IGNORECASE)
                     print(bersih_kata, end="", flush=True)
-                    if len(buffer_kalimat.strip()) >= 20 and re.search(r'(?:[.!?]\s*|\n+)$', buffer_kalimat):
+                    if len(buffer_kalimat.strip()) >= 15 and re.search(r'(?:[.!?,]\s*|\n+)$', buffer_kalimat):
                         teks_kirim = re.sub(tags_regex + r'\s*', '', buffer_kalimat, flags=re.IGNORECASE)
                         mouth.tambah_kalimat(teks_kirim)
                         buffer_kalimat = ""

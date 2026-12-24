@@ -13,7 +13,7 @@ class MouthTTS:
     def __init__(self, avatar=None, cfg_path="voices/voices.json", ckpt_path="voices/model_indo/f5_tts_indo_v2.pt"):
         self.avatar = avatar
         self.profil = self._muat_profil(cfg_path)
-        self.tts = F5TTS(model="F5TTS_v1_Base", ckpt_file=ckpt_path)
+        self.tts = F5TTS(model="F5TTS_v1_Base", ckpt_file=ckpt_path, device="cuda")
         self.text_q = queue.Queue()
         self.audio_q = queue.Queue()
         self.pending_action = None
@@ -62,11 +62,11 @@ class MouthTTS:
                     ref_file=self.profil["ref_audio"],
                     ref_text=self.profil["ref_text"],
                     gen_text=kalimat + " , ,",
-                    nfe_step=12,
+                    nfe_step=8,
                     speed=self.profil["speed"],
                     cross_fade_duration=0.05
                 )
-                pad_1_detik = np.zeros(int(sr * 1.0), dtype=wav.dtype)
+                pad_1_detik = np.zeros(int(sr * 0.2), dtype=wav.dtype)
                 wav_padded = np.concatenate([wav, pad_1_detik])
                 self.audio_q.put((wav_padded, sr, aksi))
             except Exception as e:
