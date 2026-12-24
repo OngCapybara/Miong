@@ -50,50 +50,60 @@ class MouthTTS:
     def tambah_kalimat(self, kalimat: str):
         bersih = self._bersihkan(kalimat)
         if bersih:
-            self.text_q.put(bersih)
+            aksi = self.pending_action
+            self.pending_action = None
+            self.text_q.put((bersih, aksi))
 
     def _render_worker(self):
         while True:
-            kalimat = self.text_q.get()
-            wav, sr, _ = self.tts.infer(
-                ref_file=self.profil["ref_audio"],
-                ref_text=self.profil["ref_text"],
-                gen_text=kalimat + " , ,",
-                nfe_step=12,
-                speed=self.profil["speed"],
-                cross_fade_duration=0.05
-            )
-            pad_1_detik = np.zeros(int(sr * 1.0), dtype=wav.dtype)
-            wav_padded = np.concatenate([wav, pad_1_detik])
-            self.audio_q.put((wav_padded, sr))
-            self.text_q.task_done()
+            kalimat, aksi = self.text_q.get()
+            try:
+                wav, sr, _ = self.tts.infer(
+                    ref_file=self.profil["ref_audio"],
+                    ref_text=self.profil["ref_text"],
+                    gen_text=kalimat + " , ,",
+                    nfe_step=12,
+                    speed=self.profil["speed"],
+                    cross_fade_duration=0.05
+                )
+                pad_1_detik = np.zeros(int(sr * 1.0), dtype=wav.dtype)
+                wav_padded = np.concatenate([wav, pad_1_detik])
+                self.audio_q.put((wav_padded, sr, aksi))
+            except Exception as e:
+                print(f"⚠️ [MouthTTS] Gagal render '{kalimat}': {e}")
+            finally:
+                self.text_q.task_done()
 
     def _play_worker(self):
         while True:
-            wav, sr = self.audio_q.get()
-            if self.avatar and self.pending_action:
-                durasi_detik = max(3.5, len(wav) / float(sr))
-                self.avatar.kirim_json({
-                    "type": "action",
-                    "action": self.pending_action,
-                    "duration": round(durasi_detik, 2)
-                })
-                self.pending_action = None
+            wav, sr, aksi = self.audio_q.get()
+            try:
+                if self.avatar and aksi:
+                    durasi_detik = max(3.5, len(wav) / float(sr))
+                    self.avatar.kirim_json({
+                        "type": "action",
+                        "action": aksi,
+                        "duration": round(durasi_detik, 2)
+                    })
 
-            sd.play(wav, sr, blocksize=4096)
+                sd.play(wav, sr, blocksize=4096)
 
-            if self.avatar:
-                chunk_size = int(sr * 0.03)
-                for i in range(0, len(wav), chunk_size):
-                    potongan = wav[i:i + chunk_size]
-                    rms = float(np.sqrt(np.mean(potongan ** 2)))
-                    mulut = min(1.0, rms * 14.0)
-                    self.avatar.kirim_state(mouth=mulut, expression="happy" if mulut > 0.05 else "neutral")
-                    time.sleep(0.03)
-                self.avatar.kirim_state(mouth=0.0, expression="neutral")
+                if self.avatar:
+                    chunk_size = int(sr * 0.03)
+                    for i in range(0, len(wav), chunk_size):
+                        potongan = wav[i:i + chunk_size]
+                        rms = float(np.sqrt(np.mean(potongan ** 2)))
+                        mulut = min(1.0, rms * 14.0)
+                        self.avatar.kirim_state(
+                            mouth=mulut,
+                            expression="happy" if mulut > 0.05 else "neutral"
+                        )
+                        time.sleep(0.03)
+                    self.avatar.kirim_state(mouth=0.0, expression="neutral")
 
-            sd.wait()
-            self.audio_q.task_done()
+                sd.wait()
+            finally:
+                self.audio_q.task_done()
 
     def tunggu_selesai(self):
         self.text_q.join()

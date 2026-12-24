@@ -35,6 +35,6 @@ class EarsSTT:
         segments, _ = self.model.transcribe(
             "/tmp/input_master.wav",
             language="id",
-            initial_prompt="Obrolan santai antara Master Ong-capy dan asisten AI bernama Miong."
+            initial_prompt="Obrolan santai antara Master Ong dan asisten AI bernama Miong."
         )
         return " ".join([seg.text for seg in segments]).strip()

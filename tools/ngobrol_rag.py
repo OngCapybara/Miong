@@ -1,28 +1,36 @@
+import os
 import glob
 import chromadb
 from openai import OpenAI
 
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MEMORY_DIR = os.path.join(BASE_DIR, "memory")
+
 sections = []
-for filepath in glob.glob("*.md"):
-    with open(filepath, "r") as f:
+for filepath in glob.glob(os.path.join(MEMORY_DIR, "*.md")):
+    with open(filepath, "r", encoding="utf-8") as f:
         for part in f.read().split("## "):
             if part.strip():
-                sections.append(f"[{filepath}]\n{part.strip()}")
+                sections.append(f"[{os.path.basename(filepath)}]\n{part.strip()}")
 
 chroma = chromadb.Client()
 collection = chroma.create_collection("memori_robot")
-collection.add(
-    documents=sections,
-    ids=[f"doc_{i}" for i in range(len(sections))]
-)
+if sections:
+    collection.add(
+        documents=sections,
+        ids=[f"doc_{i}" for i in range(len(sections))]
+    )
 
 MODEL_ID = "unsloth/Qwen3-4B-Instruct-2507-GGUF:UD-Q4_K_XL"
 client = OpenAI(base_url="http://localhost:9931/v1", api_key="local")
 chat_history = []
 
 def ngobrol(pesan: str):
-    hasil = collection.query(query_texts=[pesan], n_results=2)
-    konteks = "\n\n".join(hasil["documents"][0])
+    if collection.count() > 0:
+        hasil = collection.query(query_texts=[pesan], n_results=2)
+        konteks = "\n\n".join(hasil["documents"][0])
+    else:
+        konteks = ""
 
     system_prompt = (
         "Kamu adalah AI asisten pribadi sekaligus otak robot mobil milik Master. "
@@ -36,7 +44,6 @@ def ngobrol(pesan: str):
     res = client.chat.completions.create(model=MODEL_ID, messages=messages)
     jawaban = res.choices[0].message.content
 
-    # Ambil statistik token dari server
     u = res.usage
     persen = (u.total_tokens / 4096) * 100
     info_token = f"[Token: {u.total_tokens}/4096 ({persen:.1f}%) | In: {u.prompt_tokens}, Out: {u.completion_tokens}]"

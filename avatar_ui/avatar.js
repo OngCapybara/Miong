@@ -6,10 +6,19 @@ import { VRMAnimationLoaderPlugin, createVRMAnimationClip } from '@pixiv/three-v
 
 const statusEl = document.getElementById('status');
 const animTest = document.getElementById('animTest');
-['Angry','Blush','Clapping','Dance1','Dance2','Dance3','Dance4','Dance5','FullBody','Goodbye','Greeting','Jump','KneeBob','LookAround','Peace','Pose','Relax','Sad','ShakeOut','Shoot','Sleepy','Spin','Squat','StandingIdle','Surprised','Thinking','Wave'].forEach(n => {
-  const opt = document.createElement('option'); opt.value = n; opt.textContent = n + '.vrma'; animTest.appendChild(opt);
+const VRMA_LIST = [
+  'Dance1', 'Dance2', 'Dance3', 'Dance4', 'Dance5',
+  'FullBody', 'Greeting', 'KneeBob', 'Peace', 'Pose',
+  'ShakeOut', 'Shoot', 'Spin', 'Squat', 'Thinking', 'Wave'
+];
+VRMA_LIST.forEach(n => {
+  const opt = document.createElement('option');
+  opt.value = n;
+  opt.textContent = n + '.vrma';
+  animTest.appendChild(opt);
 });
 animTest.onchange = () => { if (animTest.value) mainkanAnimasi(animTest.value, 6.0); };
+
 const btnTalk = document.getElementById('btnTalk');
 const btnCamTalk = document.getElementById('btnCamTalk');
 const btnLook = document.getElementById('btnLook');
@@ -44,6 +53,15 @@ vrmLoader.register((parser) => new VRMLoaderPlugin(parser));
 
 const vrmaLoader = new GLTFLoader();
 vrmaLoader.register((parser) => new VRMAnimationLoaderPlugin(parser));
+
+function kirimRigInfo() {
+  if (!currentVrm || !ws || ws.readyState !== WebSocket.OPEN) return;
+  const bones = Object.keys(currentVrm.humanoid?.humanBones || {});
+  const expressions = currentVrm.expressionManager
+    ? Object.keys(currentVrm.expressionManager.expressionMap || {})
+    : [];
+  ws.send(JSON.stringify({ type: 'rig_info', bones, expressions }));
+}
 
 async function muatVrma(namaFile) {
   if (!currentVrm || !mixer) return null;
@@ -103,6 +121,8 @@ vrmLoader.load('./miong.vrm', async (gltf) => {
   currentVrm = vrm;
   mixer = new THREE.AnimationMixer(vrm.scene);
 
+  kirimRigInfo();
+
   idleAction = await muatVrma('StandingIdle');
   if (idleAction) {
     idleAction.play();
@@ -113,6 +133,9 @@ vrmLoader.load('./miong.vrm', async (gltf) => {
 
 function connectWS() {
   ws = new WebSocket('ws://127.0.0.1:8766');
+  ws.onopen = () => {
+    kirimRigInfo();
+  };
   ws.onmessage = (e) => {
     const data = JSON.parse(e.data);
     if (data.type === 'action') {
@@ -133,7 +156,9 @@ function toggleRecord(withCam) {
     isRecording = true;
     useCamOnStop = withCam;
     ws.send(JSON.stringify({ cmd: 'start_rec' }));
-    statusEl.textContent = withCam ? '📸🎙️ Miong mendengarkan (dengan kamera)... Klik lagi untuk kirim!' : '🎙️ Miong mendengarkan... Klik lagi untuk kirim!';
+    statusEl.textContent = withCam
+      ? '📸🎙️ Miong mendengarkan (dengan kamera)... Klik lagi untuk kirim!'
+      : '🎙️ Miong mendengarkan... Klik lagi untuk kirim!';
     (withCam ? btnCamTalk : btnTalk).classList.add('recording');
     (withCam ? btnCamTalk : btnTalk).textContent = '⏹️ Selesai Bicara';
   } else {

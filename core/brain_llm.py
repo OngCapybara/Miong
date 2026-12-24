@@ -62,7 +62,7 @@ class BrainLLM:
         tags_regex = r'(?:\[)?(?:' + '|'.join(re.escape(n) for n in anim_names) + r')(?:\])?'
 
         system_prompt = (
-            "Kamu adalah Miong (Model Intelligent Ong), asisten AI 3D milik Master Ong-capy. "
+            "Kamu adalah Miong (Model Intelligent Ong), asisten AI 3D milik Master Ong. "
             "Aturan wajib:\n"
             f"1. Pilih TEPAT SATU tag gerakan yang paling cocok dengan emosi/permintaan user dari kamus ini: {panduan_str}.\n"
             "2. Tulis tag tersebut di PALING AWAL jawabanmu (contoh: [Jump] Hore aku senang sekali!).\n"

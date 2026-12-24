@@ -58,6 +58,7 @@ int main(int argc, char* argv[]) {
 
     int limit = std::min(2, (int)chunks.size());
     for (int i = 0; i < limit; ++i) {
+        if (chunks[i].score == 0) continue;
         std::cout << chunks[i].text << "\n---\n";
     }
     return 0;
