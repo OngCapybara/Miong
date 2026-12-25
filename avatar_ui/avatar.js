@@ -9,7 +9,7 @@ const animTest = document.getElementById('animTest');
 const VRMA_LIST = [
   'Dance1', 'Dance2', 'Dance3', 'Dance4', 'Dance5',
   'FullBody', 'Greeting', 'KneeBob', 'Peace', 'Pose',
-  'ShakeOut', 'Shoot', 'Spin', 'Squat', 'Thinking', 'Wave'
+  'ShakeOut', 'Shoot', 'Spin', 'Squat', 'Thinking', 'Wave', 'Jump'
 ];
 VRMA_LIST.forEach(n => {
   const opt = document.createElement('option');

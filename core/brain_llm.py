@@ -11,7 +11,7 @@ KAMUS_GERAKAN = {
     "Blush": "malu-malu saat dipuji",
     "Clapping": "tepuk tangan memuji/bangga",
     "Peace": "pose dua jari ceria",
-    "Jump": "loncat kegirangan",
+    "Jump": "loncat kegirangan/senang",
     "Dance1": "joget/menari asik",
     "Dance2": "menari lincah",
     "Dance3": "menari imut",
