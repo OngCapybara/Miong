@@ -24,9 +24,26 @@ g++ -O2 cpp_core/eyes_cam.cpp -o cpp_core/eyes_cam $(pkg-config --cflags --libs 
 
 *(Catatan: Sesuaikan `cam_idx` di `main.py` jika webcam tidak berada di `/dev/video2`.)*
 
+Ini bagian **`README.md`** yang sudah ditambahkan langkah pembuatan `venv` dan instalasi `requirements.txt` (termasuk catatan singkat soal PyTorch/CUDA):
+
+```markdown
 ## 🚀 Cara Menjalankan
 
-### 1. Jalankan Server AI (`llama.cpp`)
+### 1. Setup Virtual Environment & Install Dependensi
+
+Buat virtual environment baru dan install seluruh package yang dibutuhkan:
+
+```bash
+cd ~/robot_ai
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+```
+
+*(Catatan: Jika `torch` mengalami error kompatibilitas versi CUDA/CPU di perangkatmu, install PyTorch terlebih dahulu sesuai spesifikasi GPU/CPU dari situs resmi PyTorch sebelum menjalankan `pip install -r requirements.txt`.)*
+
+### 2. Jalankan Server AI (`llama.cpp`)
 
 Buka terminal pertama dan aktifkan server `Qwen3-VL-4B`:
 
@@ -35,7 +52,7 @@ llama serve -hf unsloth/Qwen3-VL-4B-Instruct-GGUF:UD-Q4_K_XL --port 9931 -c 2048
 
 ```
 
-### 2. Jalankan Miong
+### 3. Jalankan Miong
 
 Buka terminal kedua, aktifkan virtual environment, lalu jalankan `main.py`:
 
@@ -46,7 +63,7 @@ python main.py
 
 ```
 
-### 3. Buka Antarmuka Avatar 3D
+### 4. Buka Antarmuka Avatar 3D
 
 Akses melalui browser:
 
@@ -67,3 +84,5 @@ python tools/voice_trainer.py
 ## 👤 Pembuat
 
 Dibuat oleh **Ong Azis Saliem (OngCapybara)** — 100% lokal, ringan, dan modular.
+
+```
