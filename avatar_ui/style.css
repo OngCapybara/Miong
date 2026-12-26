@@ -4,10 +4,12 @@ body {
   background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
   font-family: 'Segoe UI', sans-serif;
 }
+
 #status {
-  position: absolute;
-  top: 16px;
-  left: 16px;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 50;
   color: #e2e8f0;
   font-size: 13px;
   background: rgba(15, 23, 42, 0.75);
@@ -15,21 +17,155 @@ body {
   padding: 8px 14px;
   border-radius: 20px;
   border: 1px solid #334155;
+  max-width: calc(100vw - 220px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-#controls {
-  position: absolute;
-  bottom: 28px;
+
+#animTest {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 50;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  padding: 7px 12px;
+  border-radius: 16px;
+  font-size: 13px;
+  outline: none;
+}
+
+/* Container bawah responsif (anti tumpang tindih di layar vertikal) */
+#bottom-dock {
+  position: fixed;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
+  z-index: 50;
+  width: min(94vw, 660px);
   display: flex;
-  gap: 12px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+#bottom-dock > * {
+  pointer-events: auto;
+}
+
+/* Baris Tombol Mode */
+#mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(10px);
+  padding: 6px 10px;
+  border-radius: 20px;
+  border: 1px solid #334155;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.mode-btn {
+  background: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #334155;
+  padding: 6px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mode-btn.active {
+  background: #3b82f6;
+  color: #fff;
+  border-color: #60a5fa;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.45);
+}
+
+/* Panel Input Target URL */
+#target-panel {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(10px);
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: 1px solid #334155;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+#target-panel.hidden {
+  display: none;
+}
+
+#target-url {
+  flex: 1 1 180px;
+  min-width: 120px;
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  padding: 7px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  outline: none;
+}
+
+#target-url:focus {
+  border-color: #3b82f6;
+}
+
+#send-url-btn {
+  background: #334155;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  padding: 7px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+#send-url-btn:hover {
+  background: #475569;
+}
+
+#url-status {
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+#url-status:empty {
+  display: none;
+}
+
+/* Baris Tombol Utama */
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
   background: rgba(15, 23, 42, 0.75);
   backdrop-filter: blur(10px);
   padding: 10px 16px;
   border-radius: 30px;
   border: 1px solid #334155;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  box-sizing: border-box;
+  max-width: 100%;
 }
+
 button {
   border: none;
   border-radius: 20px;
@@ -39,16 +175,71 @@ button {
   cursor: pointer;
   color: #fff;
   transition: transform 0.15s, background 0.2s;
+  white-space: nowrap;
 }
+
 button:hover { transform: translateY(-2px); }
 button:active { transform: scale(0.96); }
+
 #btnTalk { background: #3b82f6; }
 #btnTalk.recording { background: #ef4444; animation: pulse 1s infinite; }
 #btnCamTalk { background: #8b5cf6; }
 #btnCamTalk.recording { background: #ef4444; animation: pulse 1s infinite; }
 #btnLook { background: #10b981; }
+
 @keyframes pulse {
   0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
   70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
   100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* Penyesuaian khusus layar vertikal / sempit */
+@media (max-width: 600px) {
+  #status {
+    font-size: 11px;
+    padding: 6px 10px;
+    max-width: 54vw;
+  }
+  #animTest {
+    font-size: 11px;
+    padding: 6px 8px;
+    max-width: 38vw;
+  }
+  #bottom-dock {
+    bottom: 12px;
+    width: 96vw;
+    gap: 6px;
+  }
+  #mode-bar {
+    padding: 5px 8px;
+    gap: 4px;
+    border-radius: 16px;
+  }
+  .mode-btn {
+    padding: 5px 9px;
+    font-size: 11px;
+    border-radius: 12px;
+  }
+  #target-panel {
+    padding: 6px 8px;
+    gap: 6px;
+    border-radius: 16px;
+  }
+  #target-url {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  #send-url-btn {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+  #controls {
+    padding: 6px 10px;
+    gap: 6px;
+    border-radius: 22px;
+  }
+  button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
 }

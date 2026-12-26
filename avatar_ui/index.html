@@ -2,8 +2,9 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Miong 3D VTuber Avatar</title>
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=3" />
   <script type="importmap">
     {
       "imports": {
@@ -17,14 +18,35 @@
 </head>
 <body>
   <div id="status">🐾 Memuat avatar 3D &amp; animasi VRMA Miong...</div>
-  <select id="animTest" style="position:absolute;top:16px;right:16px;background:#0f172a;color:#e2e8f0;border:1px solid #334155;padding:7px 12px;border-radius:16px;font-size:13px;">
+  <select id="animTest">
     <option value="">🎬 Tes Manual VRMA...</option>
   </select>
-  <div id="controls">
-    <button id="btnTalk">🎙️ Bicara</button>
-    <button id="btnCamTalk">📸 Tanya + Kamera</button>
-    <button id="btnLook">👁️ Lihat Aku</button>
+
+  <div id="bottom-dock">
+    <!-- Baris Tombol Mode / Kunci Konteks -->
+    <div id="mode-bar">
+      <button class="mode-btn active" data-mode="normal">💬 Normal</button>
+      <button class="mode-btn" data-mode="bug_hunter">🐞 Bug Hunter</button>
+      <button class="mode-btn" data-mode="ctf">🚩 CTF</button>
+      <button class="mode-btn" data-mode="crux">🧩 Crux</button>
+    </div>
+
+    <!-- Panel Input Target URL (muncul di semua mode kerja kecuali normal) -->
+    <div id="target-panel" class="hidden">
+      <input id="target-url" type="url" placeholder="https://target-kamu.test" />
+      <button id="send-url-btn">Set Target</button>
+      <span id="url-status"></span>
+    </div>
+
+    <!-- Baris Tombol Utama -->
+    <div id="controls">
+      <button id="btnTalk">🎙️ Bicara</button>
+      <button id="btnCamTalk">📸 Tanya + Kamera</button>
+      <button id="btnLook">👁️ Lihat Aku</button>
+    </div>
   </div>
+
   <script type="module" src="./avatar.js"></script>
+  <script src="./workspace_ui.js" defer></script>
 </body>
 </html>

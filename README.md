@@ -38,7 +38,19 @@ pip install -r requirements.txt
 Buka terminal pertama dan aktifkan server `Qwen3-VL-4B`:
 
 ```bash
+> Untuk koteks ringan dan hemat VRAM
 llama serve -hf unsloth/Qwen3-VL-4B-Instruct-GGUF:UD-Q4_K_XL --port 9931 -c 2048 -ngl 24
+
+> Untuk koteks yang lebih besar
+llama server \
+  -hf unsloth/Qwen3-VL-4B-Instruct-GGUF:UD-Q4_K_XL \
+  --port 9931 \
+  -ngl 28 \
+  -c 4096 \
+  -fa on \
+  -ctk q8_0 \
+  -ctv q8_0 \
+  --jinja
 ```
 
 ### 3. Jalankan Miong
